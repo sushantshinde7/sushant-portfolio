@@ -28,8 +28,6 @@ export default function About() {
           variants={staggerContainer}
           initial="hidden"
           whileInView="visible"
-          whileHover={{ y: -6 }}
-          transition={{ type: "tween", duration: 0.25 }}
           viewport={{ once: true, margin: "-80px" }}
         >
           {/* Left visual block */}
@@ -47,28 +45,29 @@ export default function About() {
             <h2 className="about-title">About Me</h2>
 
             <p>
-              I’m a Computer Engineering graduate and front-end developer
-              focused on building responsive, user-centric web applications
-              using React and modern JavaScript. I value clean component
-              architecture, scalable UI systems, and writing maintainable code
-              that supports long-term product growth.
+              I’m a front-end developer from Mumbai, focused on React and
+              modern JavaScript. I hold a B.E. in Computer Engineering from the
+              University of Mumbai (2022), and I’ve grown mostly by building:
+              real applications with authentication, data validation, charts
+              and offline support rather than tutorial clones.
             </p>
 
             <p>
-              Through projects including productivity tools, modular PWAs,
-              and API-driven platforms, I’ve worked with state management,
-              authentication flows, reusable architecture, and offline
-              capabilities. I pay close attention to layout structure,
-              interaction feedback, and performance to ensure applications
-              feel smooth, reliable, and intuitive.
+              My strongest project, Finsights, is a personal finance analytics
+              app with Firebase authentication, a read-only guest mode,
+              validated CSV import and export, and rule-based insights, all
+              organised into feature folders with shared context providers and
+              reusable components. I care about the details around it too:
+              accessible markup, dark mode, responsive layouts and
+              reduced-motion-safe animation.
             </p>
 
             <p>
-              I’m currently deepening my React expertise while strengthening
-              backend fundamentals to better understand full-stack systems.
-              I’m seeking an opportunity to contribute to real-world
-              products, collaborate within a development team, and continue
-              growing into a strong front-end engineer.
+              I’m now extending into full-stack with Node.js, Express and
+              MongoDB, so I can pair the interface work with real APIs and
+              persistence. I’m looking for a junior front-end or React role (or
+              an internship) where I can contribute to production code, learn
+              from a team, and keep growing.
             </p>
           </motion.div>
         </motion.div>

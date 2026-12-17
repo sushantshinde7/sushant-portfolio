@@ -20,7 +20,13 @@ import {
   SiFigma,
   SiVercel,
   SiGithubpages,
+  SiReactrouter,
+  SiTypescript,
+  SiExpress,
+  SiMongodb,
+  SiNextdotjs,
 } from "react-icons/si";
+import { ChartColumn } from "lucide-react";
 
 /* ---------------- data ---------------- */
 
@@ -29,10 +35,12 @@ const frontendSkills = [
   { name: "CSS", icon: SiCss3 },
   { name: "JavaScript", icon: SiJavascript },
   { name: "React", icon: SiReact },
+  { name: "React Router", icon: SiReactrouter },
   { name: "Sass", icon: SiSass },
   { name: "Tailwind", icon: SiTailwindcss },
   { name: "Bootstrap", icon: SiBootstrap },
   { name: "Framer Motion", icon: SiFramer },
+  { name: "Recharts", icon: ChartColumn },
 ];
 
 const webProgrammingSkills = [
@@ -41,6 +49,13 @@ const webProgrammingSkills = [
   { name: "Python", icon: SiPython },
   { name: "MySQL", icon: SiMysql, logoType: "mysql" },
   { name: "Firebase", icon: SiFirebase },
+];
+
+const learningSkills = [
+  { name: "Express.js", icon: SiExpress },
+  { name: "MongoDB", icon: SiMongodb },
+  { name: "TypeScript", icon: SiTypescript },
+  { name: "Next.js", icon: SiNextdotjs },
 ];
 
 const toolsSkills = [
@@ -77,25 +92,17 @@ function SkillSection({ title, skills }) {
     <motion.div
       className="skills-section-block"
       variants={sectionFade}
-      whileHover={{ y: -6 }}
-      transition={{ type: "tween", duration: 0.25 }}
     >
       <h3 className="skills-title">{title}</h3>
 
-      <div className="skills-grid" role="list">
+      <ul className="skills-grid">
         {skills.map(({ name, icon: Icon, logoType }) => (
-          <div
-            className="skill-item"
-            key={name}
-            role="listitem"
-            tabIndex={0}
-            aria-label={name}
-          >
-            <Icon className="skill-icon" data-logo={logoType} />
+          <li className="skill-item" key={name}>
+            <Icon className="skill-icon" data-logo={logoType} aria-hidden="true" />
             <span className="skill-name">{name}</span>
-          </div>
+          </li>
         ))}
-      </div>
+      </ul>
     </motion.div>
   );
 }
@@ -113,7 +120,7 @@ export default function Skills() {
         >
           <h2 className="section-heading">Skills</h2>
           <p className="section-subtitle">
-            Tools and technologies I use to build modern web interfaces.
+            The technologies I build with, and the ones I’m adding next.
           </p>
         </motion.header>
 
@@ -127,6 +134,7 @@ export default function Skills() {
           <SkillSection title="Frontend" skills={frontendSkills} />
           <SkillSection title="Web Programming" skills={webProgrammingSkills} />
           <SkillSection title="Tools & Deployment" skills={toolsSkills} />
+          <SkillSection title="Currently Learning" skills={learningSkills} />
         </motion.div>
       </div>
     </section>

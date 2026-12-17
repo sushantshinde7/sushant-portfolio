@@ -59,20 +59,27 @@ export default function Hero() {
 
       <div className="hero-inner">
         <div className="hero-content">
+          <p className="hero-status">
+            <span className="hero-status-dot" aria-hidden="true" />
+            Open to junior front-end &amp; React roles · Mumbai, India
+          </p>
+
           <span className="hero-intro">Hi, I’m</span>
 
           <h1 className="hero-name">Sushant Shinde</h1>
 
-          <h2 className="hero-role">Front-End Developer</h2>
+          <p className="hero-role">Front-End Developer · React</p>
 
           <p className="hero-description">
-            I build clean, accessible, and performance-focused web interfaces,
-            turning ideas into smooth and intuitive digital experiences.
+            I build accessible, responsive React applications, from
+            authenticated finance dashboards to offline-first PWAs. I care about
+            clean component architecture, thoughtful UX, and code a team can
+            maintain.
           </p>
 
           <div className="hero-cta">
             <a
-              href="/resume.pdf"
+              href="/Sushant-Shinde-Resume.pdf"
               target="_blank"
               rel="noopener noreferrer"
               className="btn btn-primary"
@@ -90,27 +97,26 @@ export default function Hero() {
               href="https://github.com/sushantshinde7"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="GitHub"
+              aria-label="GitHub (opens in a new tab)"
             >
-              <Github size={20} />
+              <Github size={20} aria-hidden="true" />
             </a>
 
             <a
-              href="https://linkedin.com/in/sushantshinde7"
+              href="https://www.linkedin.com/in/sushantshinde7/"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="LinkedIn"
+              aria-label="LinkedIn (opens in a new tab)"
             >
-              <Linkedin size={20} />
+              <Linkedin size={20} aria-hidden="true" />
             </a>
           </div>
         </div>
       </div>
 
-      <div className="scroll-indicator">
+      <div className="scroll-indicator" aria-hidden="true">
         <span className="scroll-dot" />
       </div>
     </section>
   );
 }
-

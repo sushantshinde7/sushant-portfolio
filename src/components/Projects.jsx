@@ -5,63 +5,62 @@ import { ArrowRight } from "lucide-react";
 function Projects() {
   const projectList = [
     {
+      title: "Finsights",
+      label: "Finance Analytics",
+      description:
+        "A personal finance and analytics app. Firebase authentication (email/password and Google) with a read-only guest mode, transaction CRUD with undo, validated CSV import and export, and a client-side analytics engine that turns the active dataset into KPIs, charts and rule-based insights. Data is stored locally per account for now; API and database persistence are next.",
+      tags: [
+        "React 19",
+        "Vite",
+        "React Router",
+        "Firebase Auth",
+        "Context API",
+        "Recharts",
+        "Framer Motion",
+      ],
+      github: "https://github.com/sushantshinde7/finsights",
+      live: "https://finsights-web.vercel.app/",
+    },
+    {
       title: "React Time Tools",
       label: "Time Utilities",
       description:
-        "A production-grade time management application built with React and Vite, combining Alarm, Timer, Stopwatch, and World Clock into a unified, offline-ready interface. Implements centralized state management with Context API, precise time calculations, repeat scheduling, and persistent settings via LocalStorage — designed for performance, reliability, and clean UX across complex time-based interactions.",
+        "Alarm, timer, stopwatch and world clock in one app. A scheduler that prevents duplicate rings and never stacks snoozes, repeat schedules, drag-and-drop world clocks with live timezone updates, lap tracking with fastest/slowest highlighting, and Pomodoro presets. Every tool persists its state in LocalStorage and loads on demand.",
       tags: [
         "React",
         "Vite",
         "Context API",
-        "State Persistence",
-        "Offline Ready",
-        "UX Focused",
+        "Hooks",
+        "LocalStorage",
       ],
       github: "https://github.com/sushantshinde7/react-time-tools",
       live: "https://react-time-tools.vercel.app/",
     },
     {
-      title: "Modular To-Do PWA",
-      label: "Productivity",
+      title: "TaskForge",
+      label: "Modular To-Do PWA",
       description:
-        "A modular, offline-capable to-do application built with vanilla JavaScript using ES Modules for scalable architecture. Supports task CRUD operations, pinning, filters, animated UI feedback, and installable PWA functionality with LocalStorage persistence — focused on accessibility, performance, and structured code organization.",
+        "An installable, offline-capable to-do app in vanilla JavaScript. ES-module architecture split into tasks, UI, config and state layers, with inline editing, pinning, filters with live counts, FLIP reorder animations, toasts and keyboard-first input. Includes offline caching and a service-worker update banner.",
       tags: [
         "JavaScript (ES Modules)",
         "PWA",
+        "Service Worker",
         "LocalStorage",
-        "Offline Support",
-        "UI Animations",
         "Accessibility",
       ],
       github: "https://github.com/sushantshinde7/modular-todo-js",
       live: "https://sushantshinde7.github.io/modular-todo-js/",
-    },
-    {
-      title: "Netflix Clone",
-      label: "Media Platform",
-      description:
-        "A Netflix-inspired streaming interface built with React, Firebase Authentication, and the TMDB API. Implements secure authentication flows, protected routes, dynamic content fetching, and route-based navigation with reusable components — delivering a responsive, production-style UI that mirrors real-world streaming platforms.",
-      tags: [
-        "React",
-        "Firebase Auth",
-        "TMDB API",
-        "React Router",
-        "Environment Variables",
-        "Responsive UI",
-      ],
-      github: "https://github.com/sushantshinde7/netflix-clone-react-firebase",
-      live: "https://my-netflix-clone-react.vercel.app/",
     },
   ];
 
   return (
     <section id="projects" className="project-container section">
       <div className="section-inner  projects-inner">
-        <div className="division"></div>
+        <div className="division" aria-hidden="true"></div>
 
         <div className="content-text">
           <h2>Projects</h2>
-          <p>Selected personal and production-ready work</p>
+          <p>Selected projects I’ve built, deployed and documented.</p>
         </div>
 
         <div className="projects-list">
@@ -74,7 +73,7 @@ function Projects() {
               tags={project.tags}
               github={project.github}
               live={project.live}
-              reverse={index % 2 !== 0} // 👈 ADD THIS
+              reverse={index % 2 !== 0}
             />
           ))}
         </div>
@@ -82,10 +81,11 @@ function Projects() {
         <div className="projects-cta">
           <a
             className="btn btn-secondary btn-projects"
-            href="#"
+            href="https://github.com/sushantshinde7?tab=repositories"
             target="_blank"
+            rel="noopener noreferrer"
           >
-            See More <ArrowRight size={18} />
+            More on GitHub <ArrowRight size={18} aria-hidden="true" />
           </a>
         </div>
       </div>

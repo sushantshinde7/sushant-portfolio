@@ -234,6 +234,29 @@
 }
 
 
+.hero-status {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.35rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface-1);
+  font-size: 0.82rem;
+  line-height: 1.4;
+  color: var(--text-muted);
+}
+
+.hero-status-dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #22a559;
+  box-shadow: 0 0 0 3px rgba(34, 165, 89, 0.2);
+}
+
 .hero-intro {
   font-size: 0.82rem;
   text-transform: uppercase;
@@ -243,7 +266,7 @@
 }
 
 .hero-name {
-  font-size: clamp(3.8rem, 6vw, 5.4rem);
+  font-size: clamp(2.5rem, 5vw + 1rem, 5.4rem);
   font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1.05;
@@ -403,4 +426,3 @@
     filter: saturate(1.16) contrast(1.04);
   }
 }
-
