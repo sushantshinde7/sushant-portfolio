@@ -6,23 +6,25 @@ import { motion } from "framer-motion";
 function Navbar() {
   const [menuActive, setMenuActive] = useState(false);
   const [openedWithKeyboard, setOpenedWithKeyboard] = useState(false);
-  const [darkTheme, setDarkTheme] = useState(false);
+  // The initial theme is applied by the inline script in index.html before first
+  // paint (saved choice, else the OS preference); state just mirrors it.
+  const [darkTheme, setDarkTheme] = useState(
+    () => document.documentElement.getAttribute("data-theme") === "dark"
+  );
   const navbarRef = useRef(null);
 
-  // Load initial theme
-  useEffect(() => {
-    const savedTheme = localStorage.getItem("theme") || "light";
-    const isDark = savedTheme === "dark";
-    setDarkTheme(isDark);
-    document.documentElement.setAttribute("data-theme", savedTheme);
-  }, []);
-
-  // Update theme
-  useEffect(() => {
-    const theme = darkTheme ? "dark" : "light";
+  // Only persist when the visitor actually chooses a theme
+  const toggleTheme = () => {
+    const next = !darkTheme;
+    const theme = next ? "dark" : "light";
+    setDarkTheme(next);
     document.documentElement.setAttribute("data-theme", theme);
-    localStorage.setItem("theme", theme);
-  }, [darkTheme]);
+    try {
+      localStorage.setItem("theme", theme);
+    } catch {
+      /* storage unavailable (private mode); theme still applies for this visit */
+    }
+  };
 
   // Close menu on resize
   useEffect(() => {
@@ -40,7 +42,7 @@ function Navbar() {
         ?.classList.toggle("scrolled", window.scrollY > 10);
     };
 
-    window.addEventListener("scroll", onScroll);
+    window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
@@ -86,16 +88,21 @@ function Navbar() {
   }, [menuActive]);
 
   const toggleMenu = () => setMenuActive((prev) => !prev);
-  const toggleTheme = () => setDarkTheme((prev) => !prev);
 
   return (
-    <nav className="navbar" ref={navbarRef}>
+    <nav className="navbar" ref={navbarRef} aria-label="Primary">
       <div className="navbar-inner">
-        <a href="#" id="logo" className="logo">
+        <a
+          href="#home"
+          id="logo"
+          className="logo"
+          aria-label="Sushant Shinde, back to top"
+        >
           <svg
             viewBox="0 0 1254 836"
             className="logo-svg"
-            aria-label="Logo"
+            aria-hidden="true"
+            focusable="false"
             xmlns="http://www.w3.org/2000/svg"
           >
             <path
@@ -116,7 +123,7 @@ function Navbar() {
           <li>
             <a
               className="nav-link"
-              href="#"
+              href="#home"
               onClick={() => setMenuActive(false)}
             >
               HOME
@@ -164,8 +171,13 @@ function Navbar() {
           </li>
 
           <li>
-            <a className="nav-link btn btn-primary" href="#" target="_blank">
-              RESUME <ArrowRight size={16} />
+            <a
+              className="nav-link btn btn-primary"
+              href="/Sushant-Shinde-Resume.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              RESUME <ArrowRight size={16} aria-hidden="true" />
             </a>
           </li>
         </ul>
@@ -173,7 +185,11 @@ function Navbar() {
         {/* ===== Right controls: theme toggle + hamburger ===== */}
         <div className="nav-controls">
           {/* === Framer Motion Toggle === */}
-          <motion.div
+          <motion.button
+            type="button"
+            role="switch"
+            aria-checked={darkTheme}
+            aria-label="Dark mode"
             className="toggle-pill"
             onClick={toggleTheme}
             animate={{
@@ -226,15 +242,16 @@ function Navbar() {
                 </svg>
               )}
             </motion.div>
-          </motion.div>
+          </motion.button>
 
           <button
+            type="button"
             className={`hamburger ${menuActive ? "active" : ""}`}
             onClick={(e) => {
               setOpenedWithKeyboard(e.detail === 0);
               toggleMenu();
             }}
-            aria-label="Open navigation menu"
+            aria-label={menuActive ? "Close navigation menu" : "Open navigation menu"}
             aria-expanded={menuActive}
             aria-controls="mobile-menu"
           >

@@ -90,11 +90,6 @@ body:has([data-low-contrast]) .navbar {
 }
 
 
-button:focus,
-a:focus {
-  outline: none;
-}
-
 /* =========================================================
    LOGO
    ========================================================= */
@@ -197,6 +192,11 @@ a:focus {
   border-radius: 999px;
   border: 1px solid var(--border);
   cursor: pointer;
+  /* now a real <button>: drop native chrome */
+  appearance: none;
+  -webkit-appearance: none;
+  font: inherit;
+  color: inherit;
 }
 
 [data-theme="light"] .toggle-pill {
@@ -343,11 +343,15 @@ a:focus {
 }
 
 .nav-link:focus-visible,
-.hamburger:focus-visible,
-.toggle-pill:focus-visible {
+.hamburger:focus-visible {
   outline: 2px solid var(--primary);
   outline-offset: 3px;
   border-radius: 6px;
+}
+
+.toggle-pill:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
 }
 
 .bar {
