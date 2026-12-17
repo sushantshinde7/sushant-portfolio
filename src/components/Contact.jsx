@@ -15,18 +15,35 @@ function Contact() {
 
             <form>
               <div className="field">
-                <label>Name</label>
-                <input type="text" placeholder="Your name" />
+                <label htmlFor="contact-name">Name</label>
+                <input
+                  id="contact-name"
+                  name="name"
+                  type="text"
+                  autoComplete="name"
+                  placeholder="Your name"
+                  required
+                />
               </div>
 
               <div className="field">
-                <label>Email</label>
-                <input type="email" placeholder="your@email.com" />
+                <label htmlFor="contact-email">Email</label>
+                <input
+                  id="contact-email"
+                  name="email"
+                  type="email"
+                  autoComplete="email"
+                  placeholder="your@email.com"
+                  required
+                />
               </div>
 
               <div className="field">
-                <label>Message</label>
+                <label htmlFor="contact-message">Message</label>
                 <textarea
+                  id="contact-message"
+                  name="message"
+                  required
                   rows="4"
                   placeholder="What would you like to discuss?"
                 />
@@ -59,13 +76,30 @@ function Contact() {
             </a>
 
             <div className="cta-actions">
-              <a href="#" className="btn btn-secondary">
+              <a
+                href="/Sushant-Shinde-Resume.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-secondary"
+              >
                 Resume
               </a>
 
               <div className="social-links">
-                <a href="#" aria-label="GitHub">GitHub</a>
-                <a href="#" aria-label="LinkedIn">LinkedIn</a>
+                <a
+                  href="https://github.com/sushantshinde7"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  GitHub
+                </a>
+                <a
+                  href="https://www.linkedin.com/in/sushantshinde7/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  LinkedIn
+                </a>
               </div>
             </div>
           </div>
@@ -77,4 +111,3 @@ function Contact() {
 
 
 export default Contact;
-

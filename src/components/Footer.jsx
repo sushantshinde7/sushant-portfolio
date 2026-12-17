@@ -42,19 +42,19 @@ const Footer = React.forwardRef((props, ref) => {
           <a
             href="https://github.com/sushantshinde7"
             target="_blank"
-            rel="noreferrer"
-            aria-label="GitHub"
+            rel="noopener noreferrer"
+            aria-label="GitHub (opens in a new tab)"
           >
-            <Github size={18} />
+            <Github size={18} aria-hidden="true" />
           </a>
 
           <a
             href="https://www.linkedin.com/in/sushantshinde7/"
             target="_blank"
-            rel="noreferrer"
-            aria-label="LinkedIn"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn (opens in a new tab)"
           >
-            <Linkedin size={18} />
+            <Linkedin size={18} aria-hidden="true" />
           </a>
         </div>
       </div>
