@@ -2,12 +2,109 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>sushant-portfolio</title>
+
+    <title>Sushant Shinde | Front-End React Developer in Mumbai</title>
+    <meta
+      name="description"
+      content="Sushant Shinde is a front-end React developer from Mumbai building accessible, responsive web apps. Explore Finsights, a finance analytics app with Firebase auth and CSV import/export, plus PWA and React projects."
+    />
+    <meta name="author" content="Sushant Shinde" />
+    <link rel="canonical" href="https://sushantdev.vercel.app/" />
+
+    <!-- Theme & icons -->
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f6eaff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#17181b" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <!-- Open Graph / Twitter -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Sushant Shinde" />
+    <meta property="og:title" content="Sushant Shinde | Front-End React Developer" />
+    <meta
+      property="og:description"
+      content="Accessible, responsive React apps: authentication, data visualization and offline-first PWAs. Open to junior front-end and React roles."
+    />
+    <meta property="og:url" content="https://sushantdev.vercel.app/" />
+    <meta property="og:image" content="https://sushantdev.vercel.app/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Sushant Shinde, Front-End React Developer" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Sushant Shinde | Front-End React Developer" />
+    <meta
+      name="twitter:description"
+      content="Accessible, responsive React apps: authentication, data visualization and offline-first PWAs."
+    />
+    <meta name="twitter:image" content="https://sushantdev.vercel.app/og-image.png" />
+
+    <!-- Apply saved / system theme before first paint (prevents light flash) -->
+    <script>
+      (function () {
+        var theme = "light";
+        try {
+          var saved = localStorage.getItem("theme");
+          if (saved === "dark" || saved === "light") {
+            theme = saved;
+          } else if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
+            theme = "dark";
+          }
+        } catch (e) {}
+        document.documentElement.setAttribute("data-theme", theme);
+      })();
+    </script>
+
+    <!-- Fonts (non-blocking @import replaced with preconnect + link) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
+    />
+
+    <!-- Structured data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Sushant Shinde",
+        "jobTitle": "Front-End Developer",
+        "url": "https://sushantdev.vercel.app/",
+        "image": "https://sushantdev.vercel.app/og-image.png",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Mumbai",
+          "addressRegion": "Maharashtra",
+          "addressCountry": "IN"
+        },
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "University of Mumbai"
+        },
+        "knowsAbout": ["React", "JavaScript", "Accessibility", "Progressive Web Apps", "Firebase"],
+        "sameAs": [
+          "https://github.com/sushantshinde7",
+          "https://www.linkedin.com/in/sushantshinde7/"
+        ]
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <main style="font-family: system-ui, sans-serif; max-width: 40rem; margin: 3rem auto; padding: 0 1rem">
+        <h1>Sushant Shinde</h1>
+        <p>Front-End React Developer based in Mumbai, India.</p>
+        <p>This portfolio needs JavaScript to display. In the meantime:</p>
+        <ul>
+          <li><a href="https://github.com/sushantshinde7">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/sushantshinde7/">LinkedIn</a></li>
+          <li><a href="/Sushant-Shinde-Resume.pdf">Resume (PDF)</a></li>
+        </ul>
+      </main>
+    </noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
