@@ -10,26 +10,28 @@ import Contact from "./components/Contact";
 import GoToTop from "./components/GoToTop";
 
 function App() {
-  const footerRef = useRef(null); // 👈 REQUIRED
+  const footerRef = useRef(null); // used by GoToTop to lift above the footer
 
   return (
     <div className="app-shell">
+      <a className="skip-link" href="#main">
+        Skip to main content
+      </a>
+
       <Navbar />
 
       <div className="content-container">
-        <div className="main-content">
+        <main id="main" className="main-content">
           <Hero />
           <About />
           <Skills />
           <Projects />
           <Contact />
-        </div>
+        </main>
 
-        {/* 👇 pass ref here */}
         <GoToTop footerRef={footerRef} />
       </div>
 
-      {/* 👇 attach ref here */}
       <Footer ref={footerRef} />
     </div>
   );

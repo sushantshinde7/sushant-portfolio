@@ -8,6 +8,11 @@ export default function GoToTop({ footerRef }) {
   const pathXRef = useRef([]);
 
   useEffect(() => {
+    // Path lengths never change, so measure them once instead of on every scroll event
+    const lengthA = pathARef.current?.getTotalLength() ?? 0;
+    const len1 = pathXRef.current[0]?.getTotalLength() ?? 0;
+    const len2 = pathXRef.current[1]?.getTotalLength() ?? 0;
+
     const handleScroll = () => {
       const scrollY = window.scrollY;
       const viewport = window.innerHeight;
@@ -55,10 +60,6 @@ export default function GoToTop({ footerRef }) {
       const x2 = pathXRef.current[1];
 
       if (!pathA || !x1 || !x2) return;
-
-      const lengthA = pathA.getTotalLength();
-      const len1 = x1.getTotalLength();
-      const len2 = x2.getTotalLength();
 
       // =========================
       // 🎯 TIMELINE CONTROL
@@ -111,25 +112,32 @@ export default function GoToTop({ footerRef }) {
       });
     };
 
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
     handleScroll();
 
     return () => window.removeEventListener("scroll", handleScroll);
   }, [footerRef]);
 
   const scrollTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
   };
 
   return (
     <button
+      type="button"
       className={`goTopBtn ${visible ? "visible" : ""} ${
         atBottom ? "lifted" : ""
       }`}
       onClick={scrollTop}
       aria-label="Scroll to top"
+      /* hidden state must also be out of the tab order and accessibility tree */
+      tabIndex={visible ? 0 : -1}
+      aria-hidden={!visible}
     >
-      <svg viewBox="0 0 24 24" width="20" height="20">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
         {/* 🔺 A */}
         <path
           ref={pathARef}

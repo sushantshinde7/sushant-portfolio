@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap");
+/* Inter is loaded from index.html (preconnect + link) so it doesn't block CSS parsing */
 
 /* =========================
    RESET
@@ -10,8 +10,13 @@
 }
 
 html {
-  scroll-behavior: smooth;
   scrollbar-width: thin;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 /* =========================
@@ -37,7 +42,8 @@ html {
 
   /* Text */
   --text: #0f0d0f;
-  --text-muted: #6f6892;
+  --text-muted: #5b547d; /* AA (6:1) on the lavender content background */
+  --text-soft: #5b547d;
 
   /* UI */
   --primary: #4f46e5;
@@ -199,19 +205,61 @@ p {
   color: #fff;
 }
 
+/* White on the soft dark-mode indigo is only 2.4:1; dark text is 7.7:1 */
+[data-theme="dark"] .btn-primary {
+  color: #121315;
+}
+
 .btn-secondary {
   padding: 0.7rem 1.2rem;
   border: 1px solid var(--primary);
   color: var(--primary);
-  background: var(--bg);
+  background: transparent;
 }
 
 /* =========================
-   LINKS
+   LINKS & FOCUS
 ========================= */
 a {
   text-decoration: none;
   color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 2000;
+  padding: 0.6rem 1rem;
+  border-radius: 6px;
+  background: var(--primary);
+  color: #fff;
+  font-weight: 500;
+  transform: translateY(-200%);
+  transition: transform 0.2s ease;
+}
+
+[data-theme="dark"] .skip-link {
+  color: #121315;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 svg {
@@ -337,7 +385,12 @@ svg {
   display: flex;
   flex-direction: column;
   gap: var(--section-inner-gap);
-  scroll-margin-top: 70px; /* navbar height + breathing room */
+}
+
+/* Anchor targets are the <section id> elements, so the offset for the fixed
+   navbar has to live here (it was previously on .section-inner and never applied) */
+section[id] {
+  scroll-margin-top: 70px;
 }
 
 
