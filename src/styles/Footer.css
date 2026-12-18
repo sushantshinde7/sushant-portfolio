@@ -131,7 +131,7 @@
 }
 
 .footer-right a:hover {
-  color: #000000;
+  color: var(--primary);
   transform: translateY(-2px);
   background: var(--surface-2);
   box-shadow: 0 6px 16px rgba(0,0,0,0.35);

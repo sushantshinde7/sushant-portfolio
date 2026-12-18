@@ -67,6 +67,7 @@
   border: 1px solid var(--border);
   border-radius: 12px;
   padding: 2.5rem;
+  box-shadow: var(--card-shadow);
 
   overflow: hidden;
 
@@ -83,12 +84,6 @@
 /* ================================
    DARK MODE — Card System Align
 ================================ */
-
-[data-theme="dark"] .contact-form {
-  background: #121212;
-  border: 1px solid rgba(255,255,255,0.06);
-  box-shadow: none;
-}
 
 [data-theme="dark"] .contact-form:hover {
   transform: translateY(-4px);
@@ -147,15 +142,15 @@
 
 [data-theme="dark"] .field input,
 [data-theme="dark"] .field textarea {
-  background: #171717;
-  border: 1px solid rgba(255,255,255,0.06);
+  background: var(--inner-bg);
+  border: 1px solid var(--border);
   color: var(--text);
 }
 
 [data-theme="dark"] .field input:focus,
 [data-theme="dark"] .field textarea:focus {
   border-color: var(--primary);
-  box-shadow: 0 0 0 1px rgba(99,102,241,0.18);
+  box-shadow: 0 0 0 1px var(--accent-soft);
 }
 
 .field input:hover,
@@ -167,7 +162,7 @@
 .field textarea:focus {
   background: var(--surface-bg);
   border-color: var(--primary);
-  box-shadow: 0 0 0 1px rgba(99,102,241,0.15);
+  box-shadow: 0 0 0 1px var(--accent-soft);
 }
 
 /* Submit & Note */
@@ -230,7 +225,7 @@
   justify-content: center;
   gap: 1.2rem;
 
-  box-shadow: none;
+  box-shadow: var(--card-shadow);
 
   transition:
     box-shadow 0.25s ease,
@@ -240,11 +235,6 @@
 .contact-cta:hover {
   box-shadow: var(--shadow);
   transform: translateY(-2px);
-}
-
-[data-theme="dark"] .contact-cta {
-  background: #121212;
-  border: 1px solid rgba(255,255,255,0.06);
 }
 
 [data-theme="dark"] .contact-cta:hover {
@@ -334,7 +324,7 @@
 
 .social-links a:hover {
   color: var(--primary);
-  background: #171717;
+  background: var(--inner-bg);
   transform: translateY(-2px);
 }
 
@@ -426,4 +416,3 @@
     gap: 0.6rem;
   }
 }
-

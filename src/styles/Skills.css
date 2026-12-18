@@ -108,8 +108,9 @@
   padding: 1.6rem 1.4rem;
 
   border-radius: 16px;
-  background: var(--surface-bg); /* pure white */
+  background: var(--card-bg);
   border: 1px solid var(--border);
+  box-shadow: var(--card-shadow);
 
   transition:
     transform 0.2s ease,
@@ -118,9 +119,6 @@
 }
 
 [data-theme="dark"] .skills-section-block {
-  background: #121212;
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  box-shadow: none;
 
   transition:
     transform 0.28s ease,
