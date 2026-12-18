@@ -1,0 +1,106 @@
+/* =========================================================
+   COLOUR TOKENS — palette: Indigo Mist + Watercolour Wash
+   Swap this file (or edit the values) to re-theme the whole site.
+   Light and dark blocks share the same token names.
+   Elevation: canvas < column < card < inner (dark gets lighter as it rises;
+   light keeps cards brightest and the canvas darkest).
+   ========================================================= */
+
+:root {
+  --font-ui: "Inter", system-ui, sans-serif;
+  --nav-height: 57px;
+
+  --app-bg: #d3d8ee;
+  --content-bg: #f6f5fb;
+  --card-bg: #ffffff;
+  --inner-bg: #edf0fa;
+  --surface-bg: #ffffff;
+  --surface-1: #f8f9fd;
+  --surface-2: #eaeefa;
+  --footer-bg: #dde1f1;
+  --hero-base: transparent;
+  --dot-color: rgba(49, 54, 140, 0.24);
+  --border: rgba(67, 56, 202, 0.20);
+  --text: #12132b;
+  --text-muted: #4a4e6e;
+  --text-soft: #565b7c;
+  --primary: #4338ca;
+  --on-primary: #ffffff;
+  --accent: var(--primary);
+  --accent-soft: rgba(67, 56, 202, 0.14);
+  --success: #1f9d55;
+  --section-tint: transparent;
+  --section-tint-strong: transparent;
+  --shell-glow-1: rgba(99, 102, 241, 0.20);
+  --shell-glow-2: rgba(129, 140, 248, 0.16);
+  /* Sunset sky: sky blue > periwinkle > lilac > baby pink > peach > golden, with a few huge soft clouds on top */
+  --wash-image:
+    radial-gradient(70vw 26vw at 12% 3%, rgba(125, 196, 255, 0.40), transparent 70%),
+    radial-gradient(70vw 26vw at 88% 10%, rgba(196, 181, 253, 0.44), transparent 70%),
+    radial-gradient(75vw 24vw at 8% 34%, rgba(249, 168, 212, 0.38), transparent 72%),
+    radial-gradient(75vw 26vw at 94% 48%, rgba(125, 196, 255, 0.36), transparent 72%),
+    radial-gradient(75vw 24vw at 6% 66%, rgba(253, 224, 130, 0.44), transparent 72%),
+    radial-gradient(80vw 26vw at 92% 80%, rgba(196, 181, 253, 0.44), transparent 72%),
+    radial-gradient(75vw 24vw at 12% 96%, rgba(249, 168, 212, 0.36), transparent 72%),
+    #f6f5fb;
+  --card-shadow: 0 1px 2px rgba(45, 40, 120, 0.06), 0 10px 28px rgba(45, 40, 120, 0.10);
+  --scroll-track: rgba(99, 102, 241, 0.40);
+  --scroll-dot: rgba(67, 56, 202, 0.95);
+  --scroll-glow: rgba(99, 102, 241, 0.50);
+  --scroll-accent: rgba(99, 102, 241, 0.35);
+  --nav-bg: rgba(243, 244, 253, 0.62);
+  --nav-bg-strong: rgba(243, 244, 253, 0.86);
+  --nav-bg-scrolled: rgba(243, 244, 253, 0.80);
+  --shadow: 0 1px 0 rgba(30, 27, 75, 0.04), 0 10px 30px rgba(30, 27, 75, 0.10);
+  --scroll-thumb: rgba(67, 56, 202, 0.30);
+  --visual-sheen: rgba(255, 255, 255, 0.55);
+}
+
+[data-theme="dark"] {
+  /* Neutral charcoal surfaces; indigo survives only as a faint wash and focus glow */
+  --app-bg: #050506;
+  --content-bg: #0d0e11;
+  --card-bg: #17181d;
+  --inner-bg: #202229;
+  --surface-bg: #121317;
+  --surface-1: #181a1f;
+  --surface-2: #22242b;
+  --footer-bg: #08090b;
+  --hero-base: transparent;
+  --dot-color: rgba(255, 255, 255, 0.10);
+  --border: rgba(255, 255, 255, 0.16);
+  --text: #f1f2f6;
+  --heading: #ffffff;
+  --text-muted: #bcc0cc;
+  --text-soft: #b0b4c1;
+  --primary: #e4e7f7;
+  --on-primary: #0d0e11;
+  --accent: var(--primary);
+  --accent-soft: rgba(165, 180, 252, 0.22);
+  --success: #34d17a;
+  --section-tint: transparent;
+  --section-tint-strong: transparent;
+  --shell-glow-1: rgba(150, 160, 210, 0.09);
+  --shell-glow-2: rgba(150, 160, 210, 0.06);
+  /* Same watercolour clouds as before, at roughly half strength over neutral charcoal */
+  --wash-image:
+    radial-gradient(70vw 24vw at 18% 4%, rgba(59, 130, 246, 0.10), transparent 70%),
+    radial-gradient(70vw 26vw at 86% 12%, rgba(139, 92, 246, 0.12), transparent 70%),
+    radial-gradient(75vw 24vw at 10% 34%, rgba(244, 114, 182, 0.07), transparent 72%),
+    radial-gradient(75vw 26vw at 92% 50%, rgba(59, 130, 246, 0.09), transparent 72%),
+    radial-gradient(75vw 24vw at 8% 66%, rgba(251, 191, 36, 0.045), transparent 72%),
+    radial-gradient(80vw 26vw at 90% 80%, rgba(139, 92, 246, 0.10), transparent 72%),
+    radial-gradient(75vw 24vw at 14% 96%, rgba(244, 114, 182, 0.07), transparent 72%),
+    #0d0e11;
+  --card-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 12px 30px rgba(0, 0, 0, 0.5);
+  --scroll-track: rgba(255, 255, 255, 0.22);
+  --scroll-dot: rgba(255, 255, 255, 0.85);
+  --scroll-glow: rgba(255, 255, 255, 0.25);
+  --scroll-accent: rgba(255, 255, 255, 0.22);
+  --nav-bg: rgba(12, 13, 16, 0.55);
+  --nav-bg-strong: rgba(12, 13, 16, 0.84);
+  --nav-bg-scrolled: rgba(12, 13, 16, 0.80);
+  --shadow: 0 1px 0 rgba(255, 255, 255, 0.05), 0 12px 28px rgba(0, 0, 0, 0.55);
+  --scroll-thumb: rgba(255, 255, 255, 0.28);
+  --visual-sheen: rgba(255, 255, 255, 0.04);
+}

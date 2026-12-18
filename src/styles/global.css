@@ -19,111 +19,7 @@ html {
   }
 }
 
-/* =========================
-   THEME VARIABLES
-========================= */
-
-/* -------- LIGHT MODE -------- */
-:root {
-  /* Canvas */
-  --app-bg: #ffffff;
-
-  /* Main readable column */
-  --content-bg: #f6eaff;
-
-  /* Surface (cards, navbar, footer, forms, sections) */
-  --surface-bg: #ffffff;
-
-  /* Footer */
-  --footer-bg: #eef0f3;
-
-  /* Texture */
-  --dot-color: rgba(0, 0, 0, 0.28);
-
-  /* Text */
-  --text: #0f0d0f;
-  --text-muted: #5b547d; /* AA (6:1) on the lavender content background */
-  --text-soft: #5b547d;
-
-  /* UI */
-  --primary: #4f46e5;
-  --border: rgba(120, 96, 200, 0.1);
-
-  /* Card & subtle surfaces */
-  --card-bg: #ffffff;
-  --surface-1: #fbfaff; /* white with lavender bias */
-  --surface-2: #f3f0ff; /* hover / subtle elevation */
-
-  --section-tint: rgba(255, 220, 210, 0.24);
-  --section-tint-strong: rgba(255, 210, 235, 0.28);
-
-  /* Layout */
-  --nav-height: 57px;
-
-  /* Effects */
-  --shadow: 0 1px 0 rgba(0, 0, 0, 0.03), 0 10px 30px rgba(0, 0, 0, 0.08);
-
-  --atmo-lavender-1: rgba(230, 220, 255, 0.65);
-  --atmo-lavender-2: rgba(210, 200, 255, 0.45);
-
-  --atmo-pink: rgba(255, 220, 235, 0.55);
-  --atmo-lavender: rgba(210, 190, 255, 0.48);
-
-  --scroll-accent: rgba(190, 170, 255, 0.45);
-
-  --scroll-track: rgba(160, 130, 255, 0.45);
-  --scroll-dot: rgba(130, 100, 255, 0.95);
-  --scroll-glow: rgba(160, 130, 255, 0.5);
-
-  /* Fonts */
-  --font-ui: "Inter", system-ui, sans-serif;
-
-  --accent-soft: rgba(79, 70, 229, 0.15); /* light */
-}
-
-/* -------- DARK MODE -------- */
-[data-theme="dark"] {
-  /* ===== CANVAS (Neutral Charcoal) ===== */
-  --app-bg: #121315; /* neutral charcoal */
-  --content-bg: #17181b; /* stable reading column */
-  --surface-bg: #1c1d21; /* navbar / surfaces */
-  --card-bg: #1f2024; /* cards – slightly lifted */
-
-  /* Footer */
-  --footer-bg: #0f0f10;
-  /* Texture */
-  --dot-color: rgba(255, 255, 255, 0.18);
-
-  /* ===== TEXT (Refined for Reading Comfort) ===== */
-  --text: #f1f1f2; /* Primary reading text */
-  --text-muted: #b2b2ba; /* Secondary paragraph text */
-  --text-soft: #8e8e96; /* Metadata / small UI text */
-  --heading: #ffffff; /* Headings slightly brighter */
-
-  /* ===== SURFACES ===== */
-  --surface-1: #202126;
-  --surface-2: #26272d;
-
-  /* ===== BRAND (Desaturated Indigo) ===== */
-  --primary: #9a9ff8; /* softer, less electric */
-  --accent-soft: rgba(154, 159, 248, 0.16);
-
-  /* Borders */
-  --border: rgba(255, 255, 255, 0.06);
-
-  /* ===== SECTION TINT (Very subtle depth) ===== */
-  --section-tint: rgba(255, 255, 255, 0.015);
-  --section-tint-strong: rgba(255, 255, 255, 0.025);
-
-  /* ===== SHADOW (Less contrast punch) ===== */
-  --shadow: 0 1px 0 rgba(255, 255, 255, 0.03), 0 10px 24px rgba(0, 0, 0, 0.6);
-
-  /* ===== Scroll accents (Muted) ===== */
-  --scroll-track: rgba(180, 180, 200, 0.25);
-  --scroll-dot: rgba(210, 210, 230, 0.75);
-  --scroll-glow: rgba(180, 180, 220, 0.25);
-  --scroll-accent: rgba(180, 180, 220, 0.25);
-}
+/* Colour tokens live in theme.css */
 
 :root {
   /* Horizontal rhythm */
@@ -162,7 +58,7 @@ p {
 
 ::selection {
   background: var(--primary);
-  color: #fff;
+  color: var(--on-primary);
 }
 
 /* =========================
@@ -172,11 +68,8 @@ p {
   width: 6px;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(0, 0, 0, 0.25);
+  background: var(--scroll-thumb);
   border-radius: 999px;
-}
-[data-theme="dark"] ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.25);
 }
 
 /* =========================
@@ -202,12 +95,7 @@ p {
 
 .btn-primary {
   background: var(--primary);
-  color: #fff;
-}
-
-/* White on the soft dark-mode indigo is only 2.4:1; dark text is 7.7:1 */
-[data-theme="dark"] .btn-primary {
-  color: #121315;
+  color: var(--on-primary);
 }
 
 .btn-secondary {
@@ -238,14 +126,10 @@ a {
   padding: 0.6rem 1rem;
   border-radius: 6px;
   background: var(--primary);
-  color: #fff;
+  color: var(--on-primary);
   font-weight: 500;
   transform: translateY(-200%);
   transition: transform 0.2s ease;
-}
-
-[data-theme="dark"] .skip-link {
-  color: #121315;
 }
 
 .skip-link:focus {
@@ -285,12 +169,12 @@ svg {
   background-image:
     radial-gradient(
       1100px 600px at 20% -10%,
-      rgba(160, 130, 255, 0.22),
+      var(--shell-glow-1),
       transparent 60%
     ),
     radial-gradient(
       900px 500px at 80% 0%,
-      rgba(200, 160, 255, 0.18),
+      var(--shell-glow-2),
       transparent 65%
     ),
     radial-gradient(var(--dot-color) 1.5px, transparent 1.2px);
@@ -306,12 +190,12 @@ svg {
   background-image:
     radial-gradient(
       900px 500px at 20% -10%,
-      rgba(255, 255, 255, 0.04),
+      var(--shell-glow-1),
       transparent 70%
     ),
     radial-gradient(
       700px 400px at 80% 0%,
-      rgba(255, 255, 255, 0.03),
+      var(--shell-glow-2),
       transparent 75%
     ),
     radial-gradient(var(--dot-color) 1.5px, transparent 1.2px),
@@ -340,6 +224,8 @@ svg {
 
 .content-container {
   grid-column: 2;
+  position: relative;
+  isolation: isolate;
   background: var(--content-bg);
   padding: 0 1rem;
 
@@ -353,6 +239,20 @@ svg {
 
 :root .content-container {
   box-shadow: var(--shadow);
+}
+
+/* PAGE WASH
+   One seamless, purely decorative layer behind the whole column. Its
+   colours live in --wash-image (theme.css): a sunset sweep in light mode,
+   northern lights over deep indigo in dark mode. Cards, inputs and text
+   blocks stay opaque, so readability never depends on this layer. */
+.content-container::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--wash-image);
 }
 
 [data-theme="dark"] .content-container {
@@ -470,45 +370,37 @@ section[id] {
   .content-container {
     padding: 0 2rem;
   }
-  :root:not([data-theme="dark"]) {
-    --section-tint: rgba(245, 210, 235, 0.3);
-    --section-tint-strong: rgba(235, 195, 255, 0.32);
-  }
 }
 
-@media (max-width: 768px) and (prefers-contrast: more) {
-  :root {
-    --section-tint: rgba(245, 210, 235, 0.2);
-  }
-}
-
+/* High-contrast preference: stronger tint, still on-brand (tokens decide the hue) */
 @media (prefers-contrast: more) {
-  :root {
-    --section-tint: rgba(245, 210, 235, 0.22);
-    --section-tint-strong: rgba(225, 190, 255, 0.26);
+  :root,
+  [data-theme="dark"] {
+    --section-tint: var(--accent-soft);
+    --section-tint-strong: var(--accent-soft);
   }
 }
 /* Screenshot & accessibility safe */
 @media (prefers-reduced-transparency: reduce) {
   :root {
-    --section-tint: rgb(246, 240, 244);
-    --section-tint-strong: rgb(236, 228, 234);
+    --section-tint: var(--surface-1);
+    --section-tint-strong: var(--surface-2);
   }
 }
 
 /* Forced colors (Windows / capture tools) */
 @media (forced-colors: active) {
   :root {
-    --section-tint: rgb(248, 245, 247);
-    --section-tint-strong: rgb(242, 238, 242);
+    --section-tint: var(--surface-1);
+    --section-tint-strong: var(--surface-2);
   }
 }
 
 /* Print */
 @media print {
   :root {
-    --section-tint: rgb(250, 248, 249);
-    --section-tint-strong: rgb(240, 236, 238);
+    --section-tint: #f6f6f6;
+    --section-tint-strong: #ececec;
   }
 
   .section {
