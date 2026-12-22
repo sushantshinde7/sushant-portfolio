@@ -22,6 +22,9 @@ html {
 /* Colour tokens live in theme.css */
 
 :root {
+  /* Width of the dotted shell on each side of the main column */
+  --shell-gutter: 5vw;
+
   /* Horizontal rhythm */
   --section-x-padding: clamp(1rem, 4vw, 2rem);
 
@@ -156,7 +159,7 @@ svg {
 .app-shell {
   min-height: 100vh;
   display: grid;
-  grid-template-columns: 5vw 90vw 5vw;
+  grid-template-columns: var(--shell-gutter) minmax(0, 1fr) var(--shell-gutter);
 
   background: var(--app-bg);
   background-image: radial-gradient(var(--dot-color) 1.5px, transparent 1.2px);
@@ -363,6 +366,26 @@ section[id] {
 /* hover polish */
 .goTopBtn:hover svg path {
   stroke: var(--primary);
+}
+
+/* Tablets: slimmer shell so the column keeps its width */
+@media (max-width: 1023px) {
+  :root {
+    --shell-gutter: 3vw;
+  }
+}
+
+/* Phones: keep a thin strip of the dotted shell as a visual edge, and give the
+   reading column the width. The column had 5vw + 1rem + 1rem of padding per
+   side (about 100px lost at 390px wide); sections already pad themselves. */
+@media (max-width: 600px) {
+  :root {
+    --shell-gutter: 10px;
+  }
+
+  .content-container {
+    padding-inline: 0;
+  }
 }
 
 /* Desktop spacing */

@@ -3,6 +3,14 @@ import "../styles/Navbar.css";
 import { ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
 
+const SECTIONS = [
+  { id: "home", label: "HOME" },
+  { id: "about", label: "ABOUT" },
+  { id: "skills", label: "SKILLS" },
+  { id: "projects", label: "PROJECTS" },
+  { id: "contact", label: "CONTACT" },
+];
+
 function Navbar() {
   const [menuActive, setMenuActive] = useState(false);
   const [openedWithKeyboard, setOpenedWithKeyboard] = useState(false);
@@ -11,6 +19,7 @@ function Navbar() {
   const [darkTheme, setDarkTheme] = useState(
     () => document.documentElement.getAttribute("data-theme") === "dark"
   );
+  const [activeId, setActiveId] = useState("home");
   const navbarRef = useRef(null);
 
   // Only persist when the visitor actually chooses a theme
@@ -44,6 +53,39 @@ function Navbar() {
 
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  // Scroll-spy: highlight the link for the section crossing the middle of the
+  // viewport. The last section (Contact) can be too short to ever reach that
+  // line, so reaching the bottom of the page selects it explicitly.
+  useEffect(() => {
+    const targets = SECTIONS.map(({ id }) => document.getElementById(id)).filter(
+      Boolean
+    );
+    if (!targets.length) return undefined;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) setActiveId(entry.target.id);
+        });
+      },
+      { rootMargin: "-45% 0px -54% 0px" }
+    );
+    targets.forEach((t) => observer.observe(t));
+
+    const onScrollEnd = () => {
+      const atBottom =
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 4;
+      if (atBottom) setActiveId(SECTIONS[SECTIONS.length - 1].id);
+    };
+    window.addEventListener("scroll", onScrollEnd, { passive: true });
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", onScrollEnd);
+    };
   }, []);
 
   // Close menu on ESC key (keyboard accessibility)
@@ -120,55 +162,21 @@ function Navbar() {
           id="mobile-menu"
           className={`nav-menu ${menuActive ? "active" : ""}`}
         >
-          <li>
-            <a
-              className="nav-link"
-              href="#home"
-              onClick={() => setMenuActive(false)}
-            >
-              HOME
-            </a>
-          </li>
-
-          <li>
-            <a
-              className="nav-link"
-              href="#about"
-              onClick={() => setMenuActive(false)}
-            >
-              ABOUT
-            </a>
-          </li>
-
-          <li>
-            <a
-              className="nav-link"
-              href="#skills"
-              onClick={() => setMenuActive(false)}
-            >
-              SKILLS
-            </a>
-          </li>
-
-          <li>
-            <a
-              className="nav-link"
-              href="#projects"
-              onClick={() => setMenuActive(false)}
-            >
-              PROJECTS
-            </a>
-          </li>
-
-          <li>
-            <a
-              className="nav-link"
-              href="#contact"
-              onClick={() => setMenuActive(false)}
-            >
-              CONTACT
-            </a>
-          </li>
+          {SECTIONS.map(({ id, label }) => (
+            <li key={id}>
+              <a
+                className="nav-link"
+                href={`#${id}`}
+                aria-current={activeId === id ? "location" : undefined}
+                onClick={() => {
+                  setActiveId(id);
+                  setMenuActive(false);
+                }}
+              >
+                {label}
+              </a>
+            </li>
+          ))}
 
           <li>
             <a
